@@ -1,4 +1,5 @@
-import { When } from "../support/bdd";
+import { expect } from "@playwright/test";
+import { When, Then } from "../support/bdd";
 import { HomePage } from "../pages/HomePage";
 import { BancoQaPage } from "../pages/BancoQaPage";
 
@@ -9,10 +10,10 @@ When('acesso o módulo BancoQA', async ({ page }) => {
 
 When('adiciono um valor para depósito {string}', async ({ page }, deposito) => {
   const bancoQaPage = new BancoQaPage(page);
-  await bancoQaPage.inserirDeposito(deposito);
+  await bancoQaPage.realizarDeposito(deposito);
 });
 
 Then('confiro a mensagem {string}', async ({ page }, mensagem) => {
-  // Step: Então confiro a mensagem "Saldo adicionado com sucesso."
-  // From: features\bancoQa.feature:11:9
+  const bancoQaPage = new BancoQaPage(page);
+  await expect(bancoQaPage.depositoStatus).toHaveText(mensagem);
 });
